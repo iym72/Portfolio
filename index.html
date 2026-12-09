@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mistry Yash — Portfolio</title>
+<meta name="claude:search" content="A one-page personal portfolio for Mistry Yash, an engineering student. It shows an intro, an about section, five project cards (web, Android, security, messaging, games), skills grouped by category, an education section and contact links. Clean, modern look with light and dark themes and a subtle animated network background. Also known as a personal developer portfolio or resume site.">
+<style>
+:root{
+  --bg:#fafaf7; --surface:#ffffff; --text:#16181d; --muted:#5d6370; --line:#e4e4de; --accent:#4f46e5; --accent-ink:#ffffff;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1014; --surface:#161922; --text:#e8e9ee; --muted:#9aa0ad; --line:#272b36; --accent:#8b93ff; --accent-ink:#0e1014;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1014; --surface:#161922; --text:#e8e9ee; --muted:#9aa0ad; --line:#272b36; --accent:#8b93ff; --accent-ink:#0e1014;
+  color-scheme: dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-weight:700;letter-spacing:-.02em;font-size:1.1rem}
+nav{display:flex;gap:18px;font-size:.92rem}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--text)}
+.hero{padding:56px 0 48px}
+.eyebrow{color:var(--accent);font-weight:600;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(2.1rem,8vw,3.4rem);line-height:1.1;letter-spacing:-.03em;margin:.4em 0 .5em}
+.lead{color:var(--muted);font-size:1.1rem;max-width:34em;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:.95rem;border:1px solid var(--line);color:var(--text);background:var(--surface)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:1.5rem;letter-spacing:-.02em;margin:0 0 20px}
+p{margin:0 0 1em}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:0 0 6px;font-size:1.1rem;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:.95rem;margin:0 0 14px}
+.tag{display:inline-block;font-size:.78rem;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.skill-groups{display:grid;gap:24px}
+.group h3{margin:0 0 10px;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.chip{padding:8px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:.92rem}
+.contact a{color:var(--accent);font-weight:600;text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+footer{padding:32px 0 40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <div class="logo">Mistry Yash</div>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="eyebrow">Engineering student</div>
+      <h1>Hi, I’m Mistry Yash. I build useful software for the web and mobile.</h1>
+      <p class="lead">From full-stack web apps and Android apps to security tools, I enjoy turning ideas into working projects.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>I’m an engineering student who learns by building. My work spans web, mobile and security: I’ve built full-stack web apps, an Android document scanner, a real-time chat app and a phishing detection tool.</p>
+      <p>I like practical projects that solve a real problem and look good while doing it.</p>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Phishing Website Detection</h3>
+          <p>A responsive web-based security tool that analyzes URLs using 10 heuristic checks and generates a 0–100% phishing risk score with clear safety verdicts.</p>
+          <span class="tag">Cybersecurity</span><span class="tag">Machine Learning</span><span class="tag">Web</span>
+        </article>
+        <article class="card">
+          <h3>Advanced URL Shortener</h3>
+          <p>A production-ready MERN-based URL shortening platform with custom aliases, password protection, link expiry, QR codes, detailed click analytics, JWT authentication, REST APIs, and Gemini AI-powered insights and predictions. Built with React, Node.js, Express, MongoDB, and Tailwind CSS.</p>
+          <span class="tag">MERN</span><span class="tag">Web</span><span class="tag">AI</span>
+        </article>
+        <article class="card">
+          <h3>Document Scanner</h3>
+          <p>Developed a Document Scanner Android application that allows users to scan, organize, search, merge, preview, and share documents as PDFs. The app includes folders, Recycle Bin, document renaming, PDF merging, page preview, and Material 3 UI for a modern user experience.</p>
+          <span class="tag">Android</span><span class="tag">PDF</span>
+        </article>
+        <article class="card">
+          <h3>Real-Time Chat Application</h3>
+          <p>A full-stack messaging application that enables users to send and receive messages instantly using WebSockets. Includes user authentication, real-time communication, chat history, online status, and database integration, providing a smooth and responsive messaging experience.</p>
+          <span class="tag">Full-Stack</span><span class="tag">Real-Time</span>
+        </article>
+        <article class="card">
+          <h3>Tower of Hanoi</h3>
+          <p>Developed an interactive Tower of Hanoi puzzle game with responsive design, touch/mouse controls, dynamic peg and disk sizing, move validation, live move counter, and progressive difficulty levels. Built using HTML, CSS, and JavaScript, with fully offline functionality.</p>
+          <span class="tag">Game</span><span class="tag">Interactive</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skill-groups">
+        <div class="group"><h3>Languages</h3><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C</span><span class="chip">JavaScript</span><span class="chip">Dart</span><span class="chip">PHP</span><span class="chip">SQL</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">XML</span></div></div>
+        <div class="group"><h3>Frameworks &amp; Runtime</h3><div class="chips"><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">MERN Stack</span><span class="chip">Flutter</span></div></div>
+        <div class="group"><h3>Tools</h3><div class="chips"><span class="chip">Git</span><span class="chip">Wireshark</span><span class="chip">Figma</span><span class="chip">Adobe XD</span><span class="chip">Adobe Photoshop</span><span class="chip">After Effects</span><span class="chip">Microsoft Office</span><span class="chip">Microsoft Excel</span></div></div>
+        <div class="group"><h3>Platforms</h3><div class="chips"><span class="chip">GitHub</span><span class="chip">Kali Linux</span><span class="chip">Linux (Bash)</span></div></div>
+        <div class="group"><h3>Web &amp; Design</h3><div class="chips"><span class="chip">Front-End Development</span><span class="chip">Backend Development</span><span class="chip">Web Design</span><span class="chip">UI/UX</span><span class="chip">Wireframing</span><span class="chip">SEO</span></div></div>
+        <div class="group"><h3>Security &amp; Networking</h3><div class="chips"><span class="chip">Cybersecurity</span><span class="chip">Penetration Testing</span><span class="chip">SQL Injection</span><span class="chip">Computer Networks</span></div></div>
+        <div class="group"><h3>CS &amp; AI</h3><div class="chips"><span class="chip">Data Structures</span><span class="chip">Algorithms</span><span class="chip">OOP</span><span class="chip">Software Engineering</span><span class="chip">Data Analytics</span><span class="chip">Generative AI</span><span class="chip">Prompt Engineering</span></div></div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Bachelor of Engineering, Computer Science &amp; Engineering</h3>
+          <p>Shree Swaminarayan Institute of Technology</p>
+          <span class="tag">Jul 2024 – May 2027</span>
+        </article>
+        <article class="card">
+          <h3>Diploma, Information Technology</h3>
+          <p>Monark University</p>
+          <span class="tag">Jul 2021 – May 2024</span><span class="tag">CGPA 8.98</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Let’s connect</h2>
+      <p>Have an idea, an opportunity or just want to say hi? I’d love to hear from you.</p>
+      <div class="links">
+        <a href="mailto:yashymistry02@gmail.com">yashymistry02@gmail.com</a>
+        <a href="https://github.com/iym72">GitHub</a>
+        <a href="https://www.linkedin.com/in/yash-mistry-ba5a0622a">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Mistry Yash. Built with curiosity.</footer>
+</div>
+<script>
+(function(){
+  var c=document.getElementById('bg'),x=c.getContext('2d'),W=0,H=0,P=[],D=Math.min(window.devicePixelRatio||1,2),col='79,70,229',f=0;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rgb(){
+    var h=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+    var m=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h);
+    if(m)col=parseInt(m[1],16)+','+parseInt(m[2],16)+','+parseInt(m[3],16);
+  }
+  function size(){
+    var w=window.innerWidth,h=window.innerHeight,regen=!P.length||w!==W;
+    W=w;H=h;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
+    if(regen){
+      var n=Math.min(70,Math.round(W*H/16000));
+      P=[];
+      for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});
+    }
+  }
+  function draw(){
+    x.clearRect(0,0,W,H);
+    var L=Math.min(130,W*.3);
+    for(var i=0;i<P.length;i++){
+      var p=P[i];
+      if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
+      x.fillStyle='rgba('+col+',.55)';
+      x.beginPath();x.arc(p.x,p.y,1.8,0,6.283);x.fill();
+      for(var j=i+1;j<P.length;j++){
+        var q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<L){x.strokeStyle='rgba('+col+','+(0.22*(1-d/L))+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();}
+      }
+    }
+  }
+  function loop(){if(++f%90===0)rgb();draw();requestAnimationFrame(loop);}
+  rgb();size();
+  window.addEventListener('resize',function(){size();if(reduce)draw();});
+  if(reduce)draw();else loop();
+})();
+</script>
+</body>
+</html>
